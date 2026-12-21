@@ -1,11 +1,19 @@
 export default function validateItem(req, res, next) {
   const { name, description, location, type } = req.body ?? {};
 
-  if (req.method === "PATCH") {
-    const allowedFields = ["name", "description", "location", "type"];
-    const hasAllowedField = allowedFields.some(field =>
-      Object.prototype.hasOwnProperty.call(req.body ?? {}, field)
-    );
+if (req.method === "PATCH") {
+  const allowedFields = ["name", "description", "location", "type"];
+
+  const hasAllowedField = Object.keys(req.body ?? {}).some(field =>
+    allowedFields.includes(field)
+  );
+
+  if (!hasAllowedField) {
+    return res.status(400).json({
+      error: "Provide at least one field to update"
+    });
+  }
+
 
     if (!hasAllowedField) {
       return res.status(400).json({

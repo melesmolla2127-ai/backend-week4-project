@@ -5,7 +5,8 @@ import {
   addItem,
   editItem,
   claimReportedItem,
-  removeItem
+  removeItem,
+  getSummary
 } from "../controllers/itemController.js";
 import validateItem from "../middleware/validateItem.js";
 import validateId from "../middleware/validateId.js";
@@ -14,6 +15,7 @@ import demoGuard from "../middleware/demoGuard.js";
 const router = express.Router();
 
 router.get("/", getItems);
+router.get("/summary", getSummary);
 router.get("/:id", validateId, getItem);
 router.post("/", validateItem, addItem);
 router.patch("/:id", validateId, validateItem, editItem);

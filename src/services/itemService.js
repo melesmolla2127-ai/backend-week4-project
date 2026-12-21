@@ -65,8 +65,27 @@ export function getAllItems(filters = {}) {
   if (filters.status) {
     result = result.filter(item => item.status === filters.status);
   }
+if (filters.search) {
+    const searchText = filters.search.toLowerCase();
 
+    result = result.filter(item =>
+      item.name.toLowerCase().includes(searchText) ||
+      item.description.toLowerCase().includes(searchText)
+    );
+  }
   return result;
+}
+export function getSummarys(){
+   return summary={
+    open: items.filter(item => item.status === "open").length,
+
+    claimed: items.filter(item => item.status === "claimed").length,
+
+    lost: items.filter(item => item.type === "lost").length,
+
+    found: items.filter(item => item.type === "found").length
+  };
+ 
 }
 
 export function getItemById(id) {
@@ -101,7 +120,7 @@ export function updateItem(id, data) {
     if (data[field] !== undefined) {
       item[field] = field === "type" ? data[field] : data[field].trim();
     }
-  }
+  }t
 
   return item;
 }

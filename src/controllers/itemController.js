@@ -10,11 +10,15 @@ import {
 export function getItems(req, res) {
   const items = getAllItems({
     type: req.query.type,
-    status: req.query.status
+    status: req.query.status,
+    search: req.query.search
   });
   res.status(200).json(items);
 }
-
+export function getSummary(req, res) {
+  const summary = getSummarys();  
+  res.status(200).json(summary);
+}
 export function getItem(req, res) {
   const item = getItemById(Number(req.params.id));
 
